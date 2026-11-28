@@ -1,0 +1,31 @@
+:root {
+  --bg: #0b0d12;
+  --surface: #13161e;
+  --surface-alt: #1a1f2a;
+  --surface-elevated: #222836;
+  --surface-glass: rgba(16, 19, 27, 0.74);
+  --surface-sheet: rgba(23, 27, 37, 0.88);
+  --well: #0c0f15;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --highlight-top: rgba(255, 255, 255, 0.12);
+  --text: #f3f5f8;
+  --muted: #98a2b3;
+  --accent: #0a84ff;
+  --accent-hover: #2d95ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-border: rgba(10, 132, 255, 0.42);
+  --ok: #30d158;
+  --ok-text: #86efac;
+  --ok-border: rgba(48, 209, 88, 0.34);
+  --warn: #ff9f0a;
+  --warn-text: #fcd34d;
+  --warn-border: rgba(255, 159, 10, 0.34);
+  --radius-panel: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}

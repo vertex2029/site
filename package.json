@@ -1,0 +1,19 @@
+{
+  "name": "vertex-providers-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Package registry, QR setup, and provider catalog UI for Vertex Providers",
+  "exports": {
+    "./registry": "./js/core/registry.js",
+    "./qr": "./js/core/qr.js",
+    "./spring": "./js/core/spring.js"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.js",
+    "preview": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "verify": "node --test tests/site.verify.test.js",
+    "test": "npm run build && npm run verify"
+  }
+}

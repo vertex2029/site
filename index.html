@@ -4,113 +4,206 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#171a21">
-  <title>Vertex Providers</title>
-  <link rel="stylesheet" href="./styles.css">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Vertex Providers — Package Registry</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Cpath d='M32 10L51 21V43L32 54L13 43V21L32 10Z' fill='none' stroke='%230a84ff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M23 25L32 40L41 25' fill='none' stroke='%2366b2ff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/sheet.css">
+  <link rel="stylesheet" href="./css/responsive.css">
 </head>
 <body>
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <div>
-        <h1>Vertex Providers</h1>
-        <p class="subtitle">Provider catalog, manifest links, and QR setup for the Vertex app.</p>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.75L20.25 7.5V16.5L12 21.25L3.75 16.5V7.5L12 2.75Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M8.5 9.25L12 15.25L15.5 9.25" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>Vertex Providers</h1>
+          <p class="subtitle">Package registry, manifest sources, and QR setup for the Vertex app.</p>
+        </div>
       </div>
+
       <div class="stats" id="stats" aria-live="polite">
-        <span class="stat-pill" id="stat-total">Loading...</span>
+        <span class="stat-pill">Loading…</span>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container page-main">
     <section class="methods-grid" aria-label="Setup methods">
-      <article class="panel">
-        <div class="panel-head">
-          <span class="badge">Method 1</span>
-          <h2>Copy Links</h2>
+      <article class="panel sources-panel">
+        <div class="panel-header">
+          <div class="panel-head">
+            <span class="badge">Method 1</span>
+            <h2>Package Sources</h2>
+          </div>
+          <p class="muted">Copy a source endpoint or provider code into the Vertex app Provider Manager.</p>
         </div>
-        <p class="muted">Copy a source URL below and paste it into the Vertex app Provider Manager.</p>
 
         <div class="copy-list">
-          <div class="copy-row">
+          <div class="copy-row" data-source-row="url-short">
             <div class="copy-meta">
-              <span class="copy-label">Manifest JSON (Recommended)</span>
+              <div class="copy-label-row">
+                <span class="copy-label">Short Provider Code</span>
+                <span class="micro-pill">Quick Code</span>
+              </div>
+              <code class="copy-url" id="url-short">vertex-29</code>
+            </div>
+            <div class="copy-actions">
+              <button type="button" class="btn btn-primary" data-copy-target="url-short" data-copy-label="Short Provider Code">Copy</button>
+              <button type="button" class="btn" data-qr-target="url-short" data-qr-label="Short Provider Code">QR</button>
+            </div>
+          </div>
+
+          <div class="copy-row is-qr-active" data-source-row="url-manifest">
+            <div class="copy-meta">
+              <div class="copy-label-row">
+                <span class="copy-label">Manifest JSON</span>
+                <span class="micro-pill micro-pill-accent">Recommended</span>
+              </div>
               <code class="copy-url" id="url-manifest">https://raw.githubusercontent.com/vertex2029/vertex-providers/main/manifest.json</code>
             </div>
             <div class="copy-actions">
-              <button class="btn btn-primary" data-copy-target="url-manifest">Copy</button>
-              <button class="btn" data-qr-target="url-manifest" data-qr-label="Manifest JSON">QR</button>
+              <button type="button" class="btn btn-primary" data-copy-target="url-manifest" data-copy-label="Manifest JSON">Copy</button>
+              <button type="button" class="btn is-active" data-qr-target="url-manifest" data-qr-label="Manifest JSON">QR</button>
             </div>
           </div>
 
-          <div class="copy-row">
+          <div class="copy-row" data-source-row="url-repo">
             <div class="copy-meta">
-              <span class="copy-label">GitHub Repository</span>
+              <div class="copy-label-row">
+                <span class="copy-label">GitHub Repository</span>
+              </div>
               <code class="copy-url" id="url-repo">https://github.com/vertex2029/vertex-providers</code>
             </div>
             <div class="copy-actions">
-              <button class="btn btn-primary" data-copy-target="url-repo">Copy</button>
-              <button class="btn" data-qr-target="url-repo" data-qr-label="GitHub Repository">QR</button>
+              <button type="button" class="btn btn-primary" data-copy-target="url-repo" data-copy-label="GitHub Repository">Copy</button>
+              <button type="button" class="btn" data-qr-target="url-repo" data-qr-label="GitHub Repository">QR</button>
             </div>
           </div>
 
-          <div class="copy-row">
+          <div class="copy-row" data-source-row="url-registry">
             <div class="copy-meta">
-              <span class="copy-label">URLs Registry (urls.json)</span>
+              <div class="copy-label-row">
+                <span class="copy-label">URLs Registry (urls.json)</span>
+              </div>
               <code class="copy-url" id="url-registry">https://raw.githubusercontent.com/vertex2029/vertex-providers/main/urls.json</code>
             </div>
             <div class="copy-actions">
-              <button class="btn btn-primary" data-copy-target="url-registry">Copy</button>
-              <button class="btn" data-qr-target="url-registry" data-qr-label="URLs Registry">QR</button>
+              <button type="button" class="btn btn-primary" data-copy-target="url-registry" data-copy-label="URLs Registry">Copy</button>
+              <button type="button" class="btn" data-qr-target="url-registry" data-qr-label="URLs Registry">QR</button>
             </div>
           </div>
         </div>
       </article>
 
       <article class="panel qr-panel">
-        <div class="panel-head">
-          <span class="badge">Method 2</span>
-          <h2>Scan QR Code</h2>
+        <div class="panel-header">
+          <div class="panel-head">
+            <span class="badge">Method 2</span>
+            <h2>Scan QR Code</h2>
+          </div>
+          <p class="muted" id="qr-caption">Manifest JSON — scan with your phone or TV camera.</p>
         </div>
-        <p class="muted" id="qr-caption">Manifest JSON — scan with your phone or TV camera.</p>
-        <div class="qr-box">
-          <canvas id="qr-canvas" width="220" height="220" aria-label="QR Code"></canvas>
+
+        <div class="qr-stage">
+          <div class="qr-box">
+            <canvas id="qr-canvas" width="400" height="400" data-qr-size="400" aria-label="QR Code"></canvas>
+          </div>
         </div>
+
         <div class="qr-footer">
-          <code class="qr-value" id="qr-value"></code>
+          <div class="qr-value-well">
+            <code class="qr-value" id="qr-value"></code>
+          </div>
           <div class="qr-buttons">
-            <button class="btn" id="qr-copy-btn">Copy Active URL</button>
-            <button class="btn" id="qr-download-btn">Download PNG</button>
+            <button type="button" class="btn btn-primary" id="qr-copy-btn">Copy Active URL</button>
+            <button type="button" class="btn" id="qr-download-btn">Download PNG</button>
           </div>
         </div>
       </article>
     </section>
 
-    <section class="panel manifest-box" aria-label="manifest.json viewer">
+    <section class="panel manifest-box" aria-label="Package registry JSON viewer">
       <div class="manifest-head">
-        <div>
-          <h2>manifest.json</h2>
-          <p class="muted">Live provider manifest loaded from this repository.</p>
+        <div class="manifest-title-group">
+          <div class="panel-head">
+            <span class="badge">Registry</span>
+            <h2 id="registry-heading">manifest.json</h2>
+          </div>
+          <p class="muted" id="registry-subtitle">Live package manifest and domain registry loaded from this repository.</p>
         </div>
+
         <div class="manifest-actions">
-          <button class="btn" id="toggle-manifest-btn" aria-expanded="false">Show JSON</button>
-          <button class="btn btn-primary" id="copy-manifest-json-btn">Copy JSON</button>
-          <a class="btn" id="open-manifest-link" href="https://raw.githubusercontent.com/vertex2029/vertex-providers/main/manifest.json" target="_blank" rel="noopener noreferrer">Open Raw</a>
+          <div class="segmented-control" role="tablist" aria-label="Registry file">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-registry-tab="manifest">manifest.json</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-registry-tab="urls">urls.json</button>
+          </div>
+          <div class="manifest-btn-group">
+            <button type="button" class="btn" id="toggle-manifest-btn" aria-expanded="false" aria-controls="manifest-drawer">Show JSON</button>
+            <button type="button" class="btn btn-primary" id="copy-manifest-json-btn">Copy JSON</button>
+            <a class="btn" id="open-manifest-link" href="https://raw.githubusercontent.com/vertex2029/vertex-providers/main/manifest.json" target="_blank" rel="noopener noreferrer">Open Raw</a>
+          </div>
         </div>
       </div>
-      <pre class="code-box hidden" id="manifest-pre"><code id="manifest-code"></code></pre>
+
+      <div class="code-drawer" id="manifest-drawer" aria-hidden="true">
+        <pre class="code-box" id="manifest-pre"><code id="manifest-code"></code></pre>
+      </div>
     </section>
 
-    <section class="panel" aria-label="Providers directory">
-      <div class="toolbar">
-        <div class="search-wrap">
-          <label class="sr-only" for="search-input">Search providers</label>
-          <input id="search-input" type="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Search providers by name, id, or region...">
+    <section class="panel directory-panel" aria-label="Provider packages directory">
+      <div class="directory-header">
+        <div class="panel-head">
+          <span class="badge">Packages</span>
+          <h2>Provider Directory</h2>
         </div>
-        <div class="filters" id="type-filters" role="group" aria-label="Category filter"></div>
-        <label class="toggle-label">
-          <input type="checkbox" id="show-disabled">
-          <span>Show disabled</span>
-        </label>
+        <span class="result-count" id="result-count" aria-live="polite">Loading packages…</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-main">
+          <div class="search-wrap">
+            <label class="sr-only" for="search-input">Search provider packages</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="search-input" type="search" enterkeyhint="search" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Search packages by name, id, domain, or region…">
+            <button type="button" class="search-clear hidden" id="search-clear-btn" aria-label="Clear search">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="select-wrap">
+              <label class="sr-only" for="sort-select">Sort packages</label>
+              <select id="sort-select" class="select-input">
+                <option value="default">Sort: Featured</option>
+                <option value="name">Sort: Name A–Z</option>
+                <option value="version">Sort: Version</option>
+              </select>
+            </div>
+
+            <label class="switch-control" for="show-disabled">
+              <input type="checkbox" id="show-disabled" class="switch-input">
+              <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              <span class="switch-label">Show disabled</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filters-scroll">
+          <div class="filters" id="type-filters" role="group" aria-label="Category filter"></div>
+        </div>
       </div>
 
       <div class="status-banner hidden" id="status-banner"></div>
@@ -118,9 +211,43 @@
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <section
+      class="sheet"
+      id="package-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-title"
+      tabindex="-1"
+    >
+      <div class="sheet-grabber-zone" id="sheet-drag-handle" aria-hidden="true">
+        <span class="sheet-grabber"></span>
+      </div>
 
-  <script src="./qr.js"></script>
-  <script src="./app.js"></script>
+      <header class="sheet-header">
+        <div class="sheet-identity">
+          <div class="sheet-icon-slot" id="sheet-icon-slot"></div>
+          <div class="sheet-title-wrap">
+            <h2 id="sheet-title">Provider Package</h2>
+            <p class="sheet-subtitle" id="sheet-subtitle"></p>
+          </div>
+        </div>
+        <button type="button" class="sheet-close" id="sheet-close-btn" aria-label="Close package details">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="sheet-body" id="sheet-body"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span class="toast-msg" id="toast-msg"></span>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
