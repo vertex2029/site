@@ -140,6 +140,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .brand-mark,
+  .brand-mark::before,
+  .brand-mark::after,
+  .brand-mark svg {
+    animation: none;
+  }
+
   .topbar,
   .btn,
   .seg-btn,
